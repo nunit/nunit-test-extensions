@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Tests with known results, run by the package tests in build.cake -->
+    <PropertyGroup>
+        <TargetFrameworks>net462;net8.0</TargetFrameworks>
+        <RootNamespace>NUnit.TestExtensions.TestData</RootNamespace>
+        <AssemblyName>test-assembly</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="NUnit" />
+    </ItemGroup>
+
+</Project>

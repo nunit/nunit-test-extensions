@@ -55,3 +55,12 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Cake build output
+/packages/
+/tests/
+/test-results/
+/build-results/
+/bundled-extensions/
+/tools/
+/LOCAL_PACKAGES_DIR/

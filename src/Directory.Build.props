@@ -1,0 +1,24 @@
+<Project>
+
+    <PropertyGroup>
+        <LangVersion>13</LangVersion>
+        <Features>strict</Features>
+        <Nullable>enable</Nullable>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <Version Condition="'$(Version)'==''">1.0.0.0</Version>
+        <Configurations>Debug;Release</Configurations>
+        <OutputPath>$(MSBuildThisFileDirectory)..\bin\$(Configuration)\</OutputPath>
+        <CheckEolTargetFramework>false</CheckEolTargetFramework>
+        <RollForward>Major</RollForward>
+        <DisableImplicitNuGetFallbackFolder>true</DisableImplicitNuGetFallbackFolder>
+        <SignAssembly>true</SignAssembly>
+        <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)nunit.snk</AssemblyOriginatorKeyFile>
+        <DebugType>portable</DebugType>
+        <DebugSymbols>true</DebugSymbols>
+        <Company>NUnit Software</Company>
+        <Product>NUnit Test Extensions</Product>
+        <Copyright>Copyright (c) Charlie Poole, Rob Prouse and Contributors. MIT License.</Copyright>
+        <Trademark>NUnit is a trademark of NUnit Software</Trademark>
+    </PropertyGroup>
+
+</Project>
