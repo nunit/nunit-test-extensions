@@ -3,5 +3,5 @@ Verification is intended to assist the Chocolatey moderators and community
 in verifying that this package's contents are trustworthy.
 
 This package is published by the NUnit Project itself. The binaries are
-identical to those in the NuGet package of the same name and version,
-NUnit.Extension.TestEventListener.
+identical to those in the NuGet package of the same extension and version:
+nunit-extension-test-<name> corresponds to NUnit.Extension.Test<Name>.

@@ -7,6 +7,7 @@ Each extension has its own NuGet package, named `NUnit.Extension.Test*`, and its
 | Extension | Extension point | Packages |
 |---|---|---|
 | Test Event Listener | `ITestEventListener` | `NUnit.Extension.TestEventListener`, `nunit-extension-test-event-listener` |
+| Test Result Writer | `IResultWriter` | `NUnit.Extension.TestResultWriter`, `nunit-extension-test-result-writer` |
 
 ## Test Event Listener
 
@@ -21,6 +22,22 @@ It is disabled by default, so installing it changes nothing. Enable it for a run
 
 ```
 nunit4-console mytests.dll --enable NUnit.TestExtensions.TestEventListener
+```
+
+## Test Result Writer
+
+Writes a small, fixed-format text summary of the run: a header line, a line for the run with its result and counts, then a line for each test case with its full name and result, in the order they appear in the result.
+
+```
+TestResultWriter
+test-run Failed total=3 passed=1 failed=1 warnings=0 inconclusive=0 skipped=1
+test-case NUnit.TestExtensions.TestData.Fixture.Passing Passed
+```
+
+The file is UTF-8 without a byte order mark. Ask for it with
+
+```
+nunit4-console mytests.dll --result=TestSummary.txt;format=test
 ```
 
 ## Building

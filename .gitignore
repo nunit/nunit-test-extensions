@@ -49,6 +49,8 @@ CodeCoverage/
 
 # MSTest test Results
 [Tt]est[Rr]esult*/
+# ...but not the Test Result Writer extension's source
+!src/TestResultWriter*/
 [Bb]uild[Ll]og.*
 
 # NUnit
