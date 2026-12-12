@@ -8,6 +8,7 @@ Each extension has its own NuGet package, named `NUnit.Extension.Test*`, and its
 |---|---|---|
 | Test Event Listener | `ITestEventListener` | `NUnit.Extension.TestEventListener`, `nunit-extension-test-event-listener` |
 | Test Result Writer | `IResultWriter` | `NUnit.Extension.TestResultWriter`, `nunit-extension-test-result-writer` |
+| Test Project Loader | `IProjectLoader` | `NUnit.Extension.TestProjectLoader`, `nunit-extension-test-project-loader` |
 
 ## Test Event Listener
 
@@ -38,6 +39,29 @@ The file is UTF-8 without a byte order mark. Ask for it with
 
 ```
 nunit4-console mytests.dll --result=TestSummary.txt;format=test
+```
+
+## Test Project Loader
+
+Loads `.testproject` files: a text file with one assembly path per line, relative to the project. A line `[name]` starts a configuration, and blank lines and lines starting with `#` are ignored.
+
+```
+[Net462]
+net462/mytests.dll
+[Net80]
+net8.0/mytests.dll
+```
+
+Assemblies before the first `[name]` line, or in a file with none, belong to a configuration named `Default`. The first configuration is the active one. Loading a project writes a line to the console:
+
+```
+TestProjectLoader: load mytests.testproject
+```
+
+Run a project, and pick a configuration other than the active one, with
+
+```
+nunit4-console mytests.testproject --config=Net80
 ```
 
 ## Building

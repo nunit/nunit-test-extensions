@@ -11,4 +11,10 @@
         <PackageReference Include="NUnit" />
     </ItemGroup>
 
+    <!-- The project file goes in the output directory, beside the net462 and net8.0
+         directories it refers to. -->
+    <Target Name="CopyTestProject" AfterTargets="Build">
+        <Copy SourceFiles="test-assembly.testproject" DestinationFolder="$(MSBuildThisFileDirectory)..\..\bin\$(Configuration)\" SkipUnchangedFiles="true" />
+    </Target>
+
 </Project>

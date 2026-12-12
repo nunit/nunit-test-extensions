@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net462;net8.0</TargetFrameworks>
+        <OutputType>Exe</OutputType>
+        <RootNamespace>NUnit.TestExtensions</RootNamespace>
+        <AssemblyName>nunit-test-project-loader.tests</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="NUnit" />
+        <PackageReference Include="NUnitLite" />
+        <PackageReference Include="NUnit.Engine.Api" />
+        <PackageReference Include="NUnit.Extensibility.Api" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\TestProjectLoader\TestProjectLoader.csproj" />
+    </ItemGroup>
+
+</Project>

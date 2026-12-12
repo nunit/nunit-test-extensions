@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>NUnit.Extension.TestProjectLoader</id>
+    <title>NUnit Test Project Loader</title>
+    <version>$version$</version>
+    <authors>Charlie Poole, Rob Prouse</authors>
+    <owners>Charlie Poole, Rob Prouse</owners>
+    <summary>NUnit engine project loader used for testing runners and the engine.</summary>
+    <description>A project loader extension that loads .testproject files: a list of assemblies, one per line, grouped in configurations. It is used to test that runners install and call project loader extensions, and run the configuration they ask for.</description>
+    <license type="file">LICENSE.txt</license>
+    <projectUrl>https://nunit.org</projectUrl>
+    <repository type="git" url="https://github.com/nunit/nunit-test-extensions"/>
+    <icon>nunit_256.png</icon>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <releaseNotes>https://github.com/nunit/nunit-test-extensions/releases</releaseNotes>
+    <language>en-US</language>
+    <tags>nunit test testing tdd engine extension</tags>
+    <copyright>Copyright (c) Charlie Poole, Rob Prouse and Contributors</copyright>
+  </metadata>
+  <files>
+    <file src="../../LICENSE.txt" />
+    <file src="../../nunit_256.png" />
+    <file src="net462/nunit-test-project-loader.dll" target="tools/net462" />
+    <file src="netstandard2.0/nunit-test-project-loader.dll" target="tools/netstandard2.0" />
+  </files>
+</package>
