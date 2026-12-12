@@ -32,6 +32,36 @@ static ExpectedResult TestAssemblyResult(string runtime) => new ExpectedResult("
 
 const string FIXTURE = "NUnit.TestExtensions.TestData.Fixture";
 
+// Checks a file that a package test wrote, rather than the console output.
+// It is used in ExpectedOutput, so the recipe runs it after the test, like the
+// output checks. The file is found in the test's result directory, which the
+// recipe passes to the console as --work.
+public class FileContainsCheck : OutputCheck
+{
+    private readonly string _path;
+
+    public FileContainsCheck(string path, string expectedText, int exactly) : base(expectedText, exactly: exactly)
+    {
+        _path = path;
+    }
+
+    public override bool Matches(string output)
+    {
+        if (!System.IO.File.Exists(_path))
+        {
+            Message = $"   Expected: file {_path} But it was not found";
+            return false;
+        }
+
+        int found = System.IO.File.ReadAllLines(_path).Count(line => line == _expectedText);
+        if (found == _exactly)
+            return true;
+
+        Message = $"   Expected: exactly {_exactly} line(s) \"{_expectedText}\" in {_path} But found {found}";
+        return false;
+    }
+}
+
 //////////////////////////////////////////////////////////////////////
 // TEST EVENT LISTENER
 //////////////////////////////////////////////////////////////////////
@@ -96,6 +126,73 @@ BuildSettings.Packages.Add(
             HasDirectory("tools/net462").WithFile("nunit-test-event-listener.dll"),
             HasDirectory("tools/netstandard2.0").WithFile("nunit-test-event-listener.dll") ],
         tests: ListenerTests,
+        testRunners: StandardRunners));
+
+//////////////////////////////////////////////////////////////////////
+// TEST RESULT WRITER
+//////////////////////////////////////////////////////////////////////
+
+const string SUMMARY_FILE = "TestSummary.txt";
+const string WRITE_SUMMARY = "--result=TestResult.xml --result=" + SUMMARY_FILE + ";format=test";
+
+// The package tests write to a result directory of each package's own, so the
+// file checks are made for each package.
+static PackageTest[] ResultWriterTests(string resultDirectory)
+{
+    OutputCheck[] SummaryFile(string testName)
+    {
+        string path = $"{resultDirectory}{testName}/{SUMMARY_FILE}";
+        return [
+            new FileContainsCheck(path, "TestResultWriter", exactly: 1),
+            new FileContainsCheck(path, "test-run Failed total=3 passed=1 failed=1 warnings=0 inconclusive=0 skipped=1", exactly: 1),
+            new FileContainsCheck(path, $"test-case {FIXTURE}.Passing Passed", exactly: 1),
+            new FileContainsCheck(path, $"test-case {FIXTURE}.Failing Failed", exactly: 1),
+            new FileContainsCheck(path, $"test-case {FIXTURE}.Ignored Skipped", exactly: 1) ];
+    }
+
+    return [
+        new PackageTest(1, "TestResultWriter_Net462")
+        {
+            Description = "Result writer writes the summary of a .NET Framework 4.6.2 run",
+            Arguments = $"net462/test-assembly.dll {WRITE_SUMMARY}",
+            ExpectedResult = TestAssemblyResult(".NETFramework,Version=v4.6.2"),
+            ExpectedOutput = SummaryFile("TestResultWriter_Net462")
+        },
+        new PackageTest(1, "TestResultWriter_Net80")
+        {
+            Description = "Result writer writes the summary of a .NET 8.0 run",
+            Arguments = $"net8.0/test-assembly.dll {WRITE_SUMMARY}",
+            ExpectedResult = TestAssemblyResult(".NETCoreApp,Version=v8.0"),
+            ExpectedOutput = SummaryFile("TestResultWriter_Net80")
+        },
+        new PackageTest(1, "TestResultWriter_ListExtensions")
+        {
+            Description = "List Extensions shows the result writer",
+            Arguments = "--list-extensions",
+            ExpectedOutput = [ Contains("nunit-test-result-writer.dll", exactly: 1) ]
+        } ];
+}
+
+BuildSettings.Packages.Add(
+    new NuGetPackage(
+        "NUnit.Extension.TestResultWriter",
+        source: "nuget/NUnit.Extension.TestResultWriter.nuspec",
+        checks: [
+            HasFiles("LICENSE.txt", "nunit_256.png"),
+            HasDirectory("tools/net462").WithFile("nunit-test-result-writer.dll"),
+            HasDirectory("tools/netstandard2.0").WithFile("nunit-test-result-writer.dll") ],
+        tests: ResultWriterTests($"{BuildSettings.NuGetResultDirectory}NUnit.Extension.TestResultWriter/"),
+        testRunners: StandardRunners));
+
+BuildSettings.Packages.Add(
+    new ChocolateyPackage(
+        "nunit-extension-test-result-writer",
+        source: "choco/nunit-extension-test-result-writer.nuspec",
+        checks: [
+            HasDirectory("tools").WithFiles("LICENSE.txt", "VERIFICATION.txt"),
+            HasDirectory("tools/net462").WithFile("nunit-test-result-writer.dll"),
+            HasDirectory("tools/netstandard2.0").WithFile("nunit-test-result-writer.dll") ],
+        tests: ResultWriterTests($"{BuildSettings.ChocolateyResultDirectory}nunit-extension-test-result-writer/"),
         testRunners: StandardRunners));
 
 //////////////////////////////////////////////////////////////////////

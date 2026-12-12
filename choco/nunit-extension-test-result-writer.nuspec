@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>nunit-extension-test-result-writer</id>
+    <version>$version$</version>
+    <title>NUnit Test Result Writer</title>
+    <authors>Charlie Poole, Rob Prouse</authors>
+    <owners>Charlie Poole, Rob Prouse</owners>
+    <summary>NUnit engine result writer used for testing runners and the engine.</summary>
+    <description>A result writer extension that writes a small, fixed-format text summary of a test run. It is used to test that runners install and call result writer extensions, and to check the file they produce. Ask for it with --result=out.txt;format=test.</description>
+    <projectUrl>https://nunit.org</projectUrl>
+    <projectSourceUrl>https://github.com/nunit/nunit-test-extensions</projectSourceUrl>
+    <docsUrl>https://github.com/nunit/nunit-test-extensions</docsUrl>
+    <bugTrackerUrl>https://github.com/nunit/nunit-test-extensions/issues</bugTrackerUrl>
+    <iconUrl>https://cdn.rawgit.com/nunit/resources/master/images/icon/nunit_256.png</iconUrl>
+    <packageSourceUrl>https://github.com/nunit/nunit-test-extensions</packageSourceUrl>
+    <releaseNotes>https://github.com/nunit/nunit-test-extensions/releases</releaseNotes>
+    <licenseUrl>https://raw.githubusercontent.com/nunit/nunit-test-extensions/main/LICENSE.txt</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <language>en-US</language>
+    <tags>nunit engine extension test testing tdd</tags>
+    <copyright>Copyright (c) Charlie Poole, Rob Prouse and Contributors</copyright>
+  </metadata>
+  <files>
+    <file src="../LICENSE.txt" target="tools" />
+    <file src="VERIFICATION.txt" target="tools" />
+    <file src="$BIN_DIR$net462/nunit-test-result-writer.dll" target="tools/net462" />
+    <file src="$BIN_DIR$netstandard2.0/nunit-test-result-writer.dll" target="tools/netstandard2.0" />
+  </files>
+</package>
