@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>NUnit.Extension.TestService</id>
+    <title>NUnit Test Service</title>
+    <version>$version$</version>
+    <authors>Charlie Poole, Rob Prouse</authors>
+    <owners>Charlie Poole, Rob Prouse</owners>
+    <summary>NUnit engine service used for testing runners and the engine.</summary>
+    <description>An engine service extension that only records being started and stopped. It is used to test that runners install service extensions. The engine does not start service extensions yet, so it is a placeholder for when services become replaceable.</description>
+    <license type="file">LICENSE.txt</license>
+    <projectUrl>https://nunit.org</projectUrl>
+    <repository type="git" url="https://github.com/nunit/nunit-test-extensions"/>
+    <icon>nunit_256.png</icon>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <releaseNotes>https://github.com/nunit/nunit-test-extensions/releases</releaseNotes>
+    <language>en-US</language>
+    <tags>nunit test testing tdd engine extension</tags>
+    <copyright>Copyright (c) Charlie Poole, Rob Prouse and Contributors</copyright>
+  </metadata>
+  <files>
+    <file src="../../LICENSE.txt" />
+    <file src="../../nunit_256.png" />
+    <file src="net462/nunit-test-service.dll" target="tools/net462" />
+    <file src="netstandard2.0/nunit-test-service.dll" target="tools/netstandard2.0" />
+  </files>
+</package>
