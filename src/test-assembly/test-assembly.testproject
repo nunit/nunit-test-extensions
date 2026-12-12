@@ -1,0 +1,6 @@
+# Loaded by the TestProjectLoader package tests from the output directory,
+# where each configuration's assembly is in a subdirectory.
+[Net462]
+net462/test-assembly.dll
+[Net80]
+net8.0/test-assembly.dll

@@ -196,6 +196,58 @@ BuildSettings.Packages.Add(
         testRunners: StandardRunners));
 
 //////////////////////////////////////////////////////////////////////
+// TEST PROJECT LOADER
+//////////////////////////////////////////////////////////////////////
+
+// src/test-assembly/test-assembly.testproject, copied to the output directory.
+// Its first configuration, Net462, is the active one.
+const string TEST_PROJECT = "test-assembly.testproject";
+
+PackageTest[] ProjectLoaderTests = [
+    new PackageTest(1, "TestProjectLoader_ActiveConfig")
+    {
+        Description = "Project loader loads the project and the runner runs its active configuration",
+        Arguments = TEST_PROJECT,
+        ExpectedResult = TestAssemblyResult(".NETFramework,Version=v4.6.2"),
+        ExpectedOutput = [ Contains($"TestProjectLoader: load {TEST_PROJECT}", exactly: 1) ]
+    },
+    new PackageTest(1, "TestProjectLoader_Config")
+    {
+        Description = "Project loader loads the project and the runner runs the configuration given with --config",
+        Arguments = $"{TEST_PROJECT} --config=Net80",
+        ExpectedResult = TestAssemblyResult(".NETCoreApp,Version=v8.0"),
+        ExpectedOutput = [ Contains($"TestProjectLoader: load {TEST_PROJECT}", exactly: 1) ]
+    },
+    new PackageTest(1, "TestProjectLoader_ListExtensions")
+    {
+        Description = "List Extensions shows the project loader",
+        Arguments = "--list-extensions",
+        ExpectedOutput = [ Contains("nunit-test-project-loader.dll", exactly: 1) ]
+    } ];
+
+BuildSettings.Packages.Add(
+    new NuGetPackage(
+        "NUnit.Extension.TestProjectLoader",
+        source: "nuget/NUnit.Extension.TestProjectLoader.nuspec",
+        checks: [
+            HasFiles("LICENSE.txt", "nunit_256.png"),
+            HasDirectory("tools/net462").WithFile("nunit-test-project-loader.dll"),
+            HasDirectory("tools/netstandard2.0").WithFile("nunit-test-project-loader.dll") ],
+        tests: ProjectLoaderTests,
+        testRunners: StandardRunners));
+
+BuildSettings.Packages.Add(
+    new ChocolateyPackage(
+        "nunit-extension-test-project-loader",
+        source: "choco/nunit-extension-test-project-loader.nuspec",
+        checks: [
+            HasDirectory("tools").WithFiles("LICENSE.txt", "VERIFICATION.txt"),
+            HasDirectory("tools/net462").WithFile("nunit-test-project-loader.dll"),
+            HasDirectory("tools/netstandard2.0").WithFile("nunit-test-project-loader.dll") ],
+        tests: ProjectLoaderTests,
+        testRunners: StandardRunners));
+
+//////////////////////////////////////////////////////////////////////
 // EXECUTION
 //////////////////////////////////////////////////////////////////////
 
