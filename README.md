@@ -9,6 +9,7 @@ Each extension has its own NuGet package, named `NUnit.Extension.Test*`, and its
 | Test Event Listener | `ITestEventListener` | `NUnit.Extension.TestEventListener`, `nunit-extension-test-event-listener` |
 | Test Result Writer | `IResultWriter` | `NUnit.Extension.TestResultWriter`, `nunit-extension-test-result-writer` |
 | Test Project Loader | `IProjectLoader` | `NUnit.Extension.TestProjectLoader`, `nunit-extension-test-project-loader` |
+| Test Service | `IService` | `NUnit.Extension.TestService`, `nunit-extension-test-service` |
 
 ## Test Event Listener
 
@@ -63,6 +64,17 @@ Run a project, and pick a configuration other than the active one, with
 ```
 nunit4-console mytests.testproject --config=Net80
 ```
+
+## Test Service
+
+An engine service that only records being started and stopped, writing a line to the console each time:
+
+```
+TestService: start
+TestService: stop
+```
+
+The engine declares the `/NUnit/Engine/Services` extension point but doesn't start service extensions yet, so for now a test can only check that the service is installed, for instance with `--list-extensions`. It is a placeholder for when services become replaceable.
 
 ## Building
 

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- If changing TargetFrameworks, also update the nuspecs and the package checks in build.cake -->
+        <TargetFrameworks>net462;netstandard2.0</TargetFrameworks>
+        <RootNamespace>NUnit.TestExtensions</RootNamespace>
+        <AssemblyName>nunit-test-service</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="NUnit.Engine.Api" />
+        <PackageReference Include="NUnit.Extensibility.Api" />
+    </ItemGroup>
+
+</Project>

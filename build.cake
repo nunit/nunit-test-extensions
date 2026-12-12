@@ -248,6 +248,49 @@ BuildSettings.Packages.Add(
         testRunners: StandardRunners));
 
 //////////////////////////////////////////////////////////////////////
+// TEST SERVICE
+//////////////////////////////////////////////////////////////////////
+
+// The engine doesn't start service extensions yet (nunit/nunit-console#850),
+// so the tests only check that the service is installed and doesn't get in
+// the way of a run.
+PackageTest[] ServiceTests = [
+    new PackageTest(1, "TestService_Run")
+    {
+        Description = "A run with the service installed gives the usual result",
+        Arguments = "net462/test-assembly.dll",
+        ExpectedResult = TestAssemblyResult(".NETFramework,Version=v4.6.2")
+    },
+    new PackageTest(1, "TestService_ListExtensions")
+    {
+        Description = "List Extensions shows the service",
+        Arguments = "--list-extensions",
+        ExpectedOutput = [ Contains("nunit-test-service.dll", exactly: 1) ]
+    } ];
+
+BuildSettings.Packages.Add(
+    new NuGetPackage(
+        "NUnit.Extension.TestService",
+        source: "nuget/NUnit.Extension.TestService.nuspec",
+        checks: [
+            HasFiles("LICENSE.txt", "nunit_256.png"),
+            HasDirectory("tools/net462").WithFile("nunit-test-service.dll"),
+            HasDirectory("tools/netstandard2.0").WithFile("nunit-test-service.dll") ],
+        tests: ServiceTests,
+        testRunners: StandardRunners));
+
+BuildSettings.Packages.Add(
+    new ChocolateyPackage(
+        "nunit-extension-test-service",
+        source: "choco/nunit-extension-test-service.nuspec",
+        checks: [
+            HasDirectory("tools").WithFiles("LICENSE.txt", "VERIFICATION.txt"),
+            HasDirectory("tools/net462").WithFile("nunit-test-service.dll"),
+            HasDirectory("tools/netstandard2.0").WithFile("nunit-test-service.dll") ],
+        tests: ServiceTests,
+        testRunners: StandardRunners));
+
+//////////////////////////////////////////////////////////////////////
 // EXECUTION
 //////////////////////////////////////////////////////////////////////
 
