@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>NUnit.Extension.TestEventListener</id>
+    <title>NUnit Test Event Listener</title>
+    <version>$version$</version>
+    <authors>Charlie Poole, Rob Prouse</authors>
+    <owners>Charlie Poole, Rob Prouse</owners>
+    <summary>NUnit engine event listener used for testing runners and the engine.</summary>
+    <description>An event listener extension that writes one line to the console for each test event. It is used to test that runners install, enable and call listener extensions. It is disabled by default: enable it with --enable NUnit.TestExtensions.TestEventListener.</description>
+    <license type="file">LICENSE.txt</license>
+    <projectUrl>https://nunit.org</projectUrl>
+    <repository type="git" url="https://github.com/nunit/nunit-test-extensions"/>
+    <icon>nunit_256.png</icon>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <releaseNotes>https://github.com/nunit/nunit-test-extensions/releases</releaseNotes>
+    <language>en-US</language>
+    <tags>nunit test testing tdd engine extension</tags>
+    <copyright>Copyright (c) Charlie Poole, Rob Prouse and Contributors</copyright>
+  </metadata>
+  <files>
+    <file src="../../LICENSE.txt" />
+    <file src="../../nunit_256.png" />
+    <file src="net462/nunit-test-event-listener.dll" target="tools/net462" />
+    <file src="netstandard2.0/nunit-test-event-listener.dll" target="tools/netstandard2.0" />
+  </files>
+</package>

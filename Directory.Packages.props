@@ -1,0 +1,18 @@
+<Project>
+
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+        <CentralPackageTransitiveVersionPinningEnabled>true</CentralPackageTransitiveVersionPinningEnabled>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageVersion Include="NUnit" Version="4.6.1" />
+        <PackageVersion Include="NUnitLite" Version="4.6.1" />
+        <!-- The same API version as nunit-console main. It is on MyGet only, so it is
+             mapped to the myget source in NuGet.config. Re-pin to a nuget.org version
+             before a public release. -->
+        <PackageVersion Include="NUnit.Engine.Api" Version="4.0.0-beta.102.2" />
+        <PackageVersion Include="NUnit.Extensibility.Api" Version="4.0.0-beta.7" />
+    </ItemGroup>
+
+</Project>
