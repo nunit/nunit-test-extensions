@@ -4,6 +4,8 @@ Simple extensions used for testing NUnit.Extensibility itself and packages that 
 
 Each extension has its own NuGet package, named `NUnit.Extension.Test*`, and its own Chocolatey package, named `nunit-extension-test-*`. They target .NET Framework 4.6.2 and .NET Standard 2.0, and are built against NUnit.Engine.Api 4.
 
+The packages are published only to the [NUnit MyGet feed](https://www.myget.org/gallery/nunit), never to nuget.org or chocolatey.org: they exist for the package tests of nunit-console and the engine, and on a public feed they would look like real extensions. nunit-console uses a fixed version, pinned on MyGet so it isn't deleted.
+
 | Extension | Extension point | Packages |
 |---|---|---|
 | Test Event Listener | `ITestEventListener` | `NUnit.Extension.TestEventListener`, `nunit-extension-test-event-listener` |
