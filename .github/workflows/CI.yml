@@ -4,8 +4,9 @@ name: nunit-test-extensions.CI
 
 # CI builds, tests and packages every push to main and every pull request,
 # and publishes builds of main to MyGet. Work on other branches is built
-# through its pull request. Releases are made by Release.yml
-# when a version tag is pushed.
+# through its pull request. The packages exist only for the package tests of
+# nunit-console and the engine, so they are never released to nuget.org or
+# chocolatey.org: MyGet is the only feed they reach.
 
 on:
   workflow_dispatch:
@@ -33,8 +34,7 @@ jobs:
     name: Continuous Integration
     runs-on: windows-latest
 
-    # CI publishes only to MyGet. The nuget.org and Chocolatey keys and the
-    # GitHub token are needed only by Release.yml, so CI doesn't receive them.
+    # CI publishes only to MyGet, so it receives only the MyGet key.
     env:
       MYGET_API_KEY: ${{ secrets.PUBLISH_MYGET_ORG }}
 
